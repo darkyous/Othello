@@ -114,6 +114,7 @@ public class Plateau {
             }
         return false;}
 
+
     public boolean sauterhaut(int longueur, int largeur, int couleur){
         if((this.getCase(longueur,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur,largeur-2)==-1))) {//haut
             return true;
