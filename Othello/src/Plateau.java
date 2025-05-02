@@ -9,16 +9,16 @@ public class Plateau {
     public Plateau(){
         this.plateau=new int[taille][taille];
         // -1 vide 0 blanc 1 noir
-        for(int[] longueur:this.plateau){
-            for(int largeur:longueur){
-                largeur=-1;
+        for(int i=0;i<this.taille;i++){
+            for(int j=0;j<this.taille;j++){
+                this.modifcase(i,j,-1);
             }
         }
         //Initialisation pièces de depart (etat initial)
+        this.plateau[3][3]=0;
         this.plateau[4][4]=0;
-        this.plateau[5][5]=0;
-        this.plateau[5][4]=1;
-        this.plateau[4][5]=1;
+        this.plateau[4][3]=1;
+        this.plateau[3][4]=1;
 
         this.nbpblancs=2;
         this.nbpnoirs=2;
@@ -33,16 +33,23 @@ public class Plateau {
     }
 
     public void afficherPlateau(){
-        int i=0; int j =0;
-        for(int[] longueur:this.plateau){
-            System.out.print(i);
-            for(int largeur:longueur){
-                System.out.print(j);
-                System.out.print(largeur);
-                j++;
+        System.out.print("   ");
+        for(int k=0;k<this.taille;k++){
+            System.out.print(k+"  ");
+        }
+        System.out.println("");
+        for(int i=0;i<this.taille;i++){
+            System.out.print(i+" ");
+            for(int j=0;j<this.taille;j++){
+                if(this.getCase(i,j)==-1){
+                    System.out.print(" . ");
+                } else if (this.getCase(i,j)==0){
+                    System.out.print(" B ");
+                } else {
+                    System.out.print(" N ");
+                }
             }
-            System.out.println("\n");
-            i++;
+            System.out.print("\n");
         }
     }
 }
