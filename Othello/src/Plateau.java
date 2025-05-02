@@ -1,4 +1,3 @@
-
 public class Plateau {
     private final int taille=8;
     private int[][] plateau;
