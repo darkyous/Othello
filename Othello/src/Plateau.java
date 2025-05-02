@@ -4,6 +4,7 @@ public class Plateau {
     private int[][] plateau;
     private int nbpblancs; //nb pions blancs
     private int nbpnoirs; //nb pions noirs
+    private boolean echec;
 
 
     public Plateau(){
@@ -22,6 +23,7 @@ public class Plateau {
 
         this.nbpblancs=2;
         this.nbpnoirs=2;
+        this.echec=false;
     }
 
     public void modifcase(int longueur, int largeur, int v){
@@ -51,5 +53,71 @@ public class Plateau {
             }
             System.out.print("\n");
         }
+    }
+
+    public boolean etatEchec(){
+        for(int i=0;i<this.taille;i++){
+            for(int j=0;j<this.taille;j++){
+
+            }
+        }
+        return false;
+    }
+
+    public int autreCouleur(int couleur){
+        if(couleur==0){
+            return 1;
+        } else if(couleur==1){
+            return 0;
+        } else {
+            return -1;
+        }
+    }
+
+    public boolean sauterhautdroite(int longueur, int largeur, int couleur){if((this.getCase(longueur+1,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur+2,largeur-2)==-1))) {//haut droite
+        return true;
+    }
+    return false;}
+
+    public boolean sauterdroite(int longueur, int largeur, int couleur){//droite
+        if((this.getCase(longueur+1,largeur)!=autreCouleur(couleur) && (this.getCase(longueur+1,largeur)==-1))) {
+            return true;
+        }
+        return false;}
+
+    public boolean sauterbasdroite(int longueur, int largeur, int couleur){//bas droite
+        if((this.getCase(longueur+1,largeur+1)!=autreCouleur(couleur) && (this.getCase(longueur+2,largeur+2)==-1))) {
+            return true;
+        }
+        return false;}
+
+    public boolean sauterbas(int longueur, int largeur, int couleur){//bas
+        if((this.getCase(longueur,largeur+1)!=autreCouleur(couleur) && (this.getCase(longueur,largeur+2)==-1))) {
+            return true;
+        }
+        return false;}
+
+    public boolean sauterbasgauche(int longueur, int largeur, int couleur) {//bas gauche
+        if ((this.getCase(longueur - 1, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur + 2) == -1))) {
+            return true;
+        }
+        return false;
+    }
+    public boolean sautergauche(int longueur, int largeur, int couleur){if((this.getCase(longueur-1,largeur)!=autreCouleur(couleur) && (this.getCase(longueur-2,largeur)==-1))) {
+            return true;
+        }
+        return false;}
+
+    public boolean sauterhautgauche(int longueur, int largeur, int couleur){
+            if((this.getCase(longueur-1,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur-2,largeur-2)==-1))) {
+                return true;
+            }
+        return false;}
+
+    public boolean sauterhaut(int longueur, int largeur, int couleur){
+        if((this.getCase(longueur,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur,largeur-2)==-1))) {//haut
+            return true;
+        }
+        return false;
     }
 }
