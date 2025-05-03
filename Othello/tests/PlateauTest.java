@@ -1,4 +1,5 @@
-class PlateauTest {
+// j'ai juste ajouter public
+public class PlateauTest {
 
     @org.junit.jupiter.api.Test
     void afficherPlateau() {

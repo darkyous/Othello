@@ -26,6 +26,10 @@ public class Plateau {
         this.echec=false;
     }
 
+
+
+
+
     public void modifcase(int longueur, int largeur, int v){
         this.plateau[longueur][largeur]=v;
     }
@@ -122,3 +126,57 @@ public class Plateau {
         return false;
     }
 }
+
+
+/* etape 3:
+un constructeur de copie pour dupliquer un etat existant et pas réinitialiser
+
+public Plateau (Plateau autre){
+        this.plateau = new int [this.taille][this.taille];
+        for (int i =0; i< this.taille; i++){
+            for(int j=0 ;j< this.taille; j++){
+                this.plateau[i][j]= autre.getCase(i,j);
+            }
+        }
+
+        this.nbpblancs = autre.nbpblancs;
+        this.nbpnoirs = autre.nbpnoirs;
+        this.echec = autre.echec;
+
+
+    }
+
+    public Plateau calculerSuccesseur(Joueurs joueur, int ligne, int colonne ) {
+        // il faut creer le getter couleur et le set de l'attribut echec
+        int couleur = joueur.getCouleur();
+        // on verifie que la case est vide
+        if (this.getCase(ligne, colonne) != -1) {
+            Plateau etatEchec = new Plateau(this);
+            etatEchec.setEchec(true);
+            return etatEchec;
+        }
+
+        // Vérifier si le coup est possible dans au moins une direc
+        boolean coupValide =
+                sauterhaut(ligne, colonne, couleur) || sauterbas(ligne, colonne, couleur) || sauterdroite(ligne, colonne, couleur) || sautergauche(ligne, colonne, couleur) || sauterhautgauche(ligne, colonne, couleur) || sauterhautdroite(ligne, colonne, couleur) || sauterbasgauche(ligne, colonne, couleur) || sauterbasdroite(ligne, colonne, couleur);
+        if (!coupValide) {
+            Plateau etatEchec = new Plateau(this);
+            etatEchec.setEchec(true);
+            return etatEchec;
+
+        }
+        //Creer un nouveau plateau et poser le pion
+        Plateau nouveau = new Plateau(this);
+        nouveau.modifcase(ligne, colonne, couleur);
+        return nouveau;
+
+
+
+
+
+
+    }
+
+ */
+
+
