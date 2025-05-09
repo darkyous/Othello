@@ -1,6 +1,6 @@
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class PlateauTest {
@@ -20,6 +20,14 @@ public class PlateauTest {
         plateau = succ.calculerSuccesseur(new Joueurs("Test",0),2,2);
         plateau.afficherPlateau();
         assertFalse(plateau.etatEchec());
+
+    }
+    @Test
+    void suuTest(){
+        Plateau plateau = new Plateau();
+        Joueurs j=new Joueurs("Test",1);
+        assertTrue(plateau.genererSuccesseurs(j).size()>0);
+
 
     }
 }
