@@ -263,18 +263,18 @@ public class Plateau {
 
 
     }
-    public ArrayList<Plateau> genererSuccesseurs(Joueurs joeur) {
+    public ArrayList<Plateau> genererSuccesseurs(Joueurs joueur) {
         ArrayList<Plateau> sucesseurs = new ArrayList<>();
-
         for (int ligne = 0; ligne < this.taille; ligne++) {
             for (int colonne = 0; colonne < this.taille; colonne++) {
-                Plateau resultat = this.calculerSuccesseur(joeur, ligne, colonne);
+               if(this.getCase(ligne,colonne)== joueur.getCouleur()){
+                   Plateau resultat = this.calculerSuccesseur(joueur, ligne, colonne);
+                   resultat.afficherPlateau();
+                   if (!resultat.echec) {
+                       sucesseurs.add(resultat);
 
-
-                if (!resultat.echec) {
-                    sucesseurs.add(resultat);
-
-                }
+                   }
+               }
             }
         }
 
