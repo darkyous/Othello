@@ -1,7 +1,7 @@
 class PlateauTest {
 
     @org.junit.jupiter.api.Test
-    void afficherPlateau() { //a
+    void afficherPlateau() { //aa
         Plateau plateau = new Plateau();
         plateau.afficherPlateau();
     }
