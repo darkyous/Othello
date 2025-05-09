@@ -27,7 +27,9 @@ public class Plateau {
 
 
 
-
+    public void setEchec(){
+        this.echec=true;
+    }
 
     public void modifcase(int longueur, int largeur, int v){
         this.plateau[longueur][largeur]=v;
@@ -80,7 +82,7 @@ public class Plateau {
     public boolean sauterhautdroite(int longueur, int largeur, int couleur){if((this.getCase(longueur+1,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur+2,largeur-2)==-1))) {//haut droite
         return true;
     }
-    return false;}
+        return false;}
 
     public boolean sauterdroite(int longueur, int largeur, int couleur){//droite
         if((this.getCase(longueur+1,largeur)!=autreCouleur(couleur) && (this.getCase(longueur+1,largeur)==-1))) {
@@ -107,14 +109,14 @@ public class Plateau {
         return false;
     }
     public boolean sautergauche(int longueur, int largeur, int couleur){if((this.getCase(longueur-1,largeur)!=autreCouleur(couleur) && (this.getCase(longueur-2,largeur)==-1))) {
-            return true;
-        }
+        return true;
+    }
         return false;}
 
     public boolean sauterhautgauche(int longueur, int largeur, int couleur){
-            if((this.getCase(longueur-1,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur-2,largeur-2)==-1))) {
-                return true;
-            }
+        if((this.getCase(longueur-1,largeur-1)!=autreCouleur(couleur) && (this.getCase(longueur-2,largeur-2)==-1))) {
+            return true;
+        }
         return false;}
 
 
@@ -124,11 +126,13 @@ public class Plateau {
         }
         return false;
     }
-}
 
 
-/* etape 3:
-un constructeur de copie pour dupliquer un etat existant et pas réinitialiser
+
+
+
+// etape 3:
+//un constructeur de copie pour dupliquer un etat existant et pas réinitialiser
 
 public Plateau (Plateau autre){
         this.plateau = new int [this.taille][this.taille];
@@ -141,41 +145,118 @@ public Plateau (Plateau autre){
         this.nbpblancs = autre.nbpblancs;
         this.nbpnoirs = autre.nbpnoirs;
         this.echec = autre.echec;
-
-
     }
 
-    public Plateau calculerSuccesseur(Joueurs joueur, int ligne, int colonne ) {
+    public Plateau calculerSuccesseur(Joueurs joueur, int ligne, int colonne) {
         // il faut creer le getter couleur et le set de l'attribut echec
+        System.out.println("PLATO");
         int couleur = joueur.getCouleur();
         // on verifie que la case est vide
         if (this.getCase(ligne, colonne) != -1) {
             Plateau etatEchec = new Plateau(this);
-            etatEchec.setEchec(true);
+            etatEchec.setEchec();
+            System.out.println("echec1\n");
             return etatEchec;
         }
 
         // Vérifier si le coup est possible dans au moins une direc
-        boolean coupValide =
-                sauterhaut(ligne, colonne, couleur) || sauterbas(ligne, colonne, couleur) || sauterdroite(ligne, colonne, couleur) || sautergauche(ligne, colonne, couleur) || sauterhautgauche(ligne, colonne, couleur) || sauterhautdroite(ligne, colonne, couleur) || sauterbasgauche(ligne, colonne, couleur) || sauterbasdroite(ligne, colonne, couleur);
+        boolean coupValide = false;
+        boolean continuer = true;
+        int coup=-1; //Mouvement dans le sens des aiguilles d'une montre partant de 0
+
+        if(sauterhaut(ligne, colonne, couleur) && continuer && this.getCase(ligne,colonne+2)==couleur){
+            coupValide=true;
+            coup=0;
+            continuer=false;
+            
+        } else if(sauterbas(ligne, colonne, couleur) && continuer && this.getCase(ligne+2,colonne)==couleur){
+            coupValide=true;
+            coup=4;
+            continuer=false;
+            
+        } else if(sauterdroite(ligne, colonne, couleur) && continuer && this.getCase(ligne-2,colonne)==couleur){
+            coupValide=true;
+            coup=2;
+            continuer=false;
+            
+        } else if(sautergauche(ligne, colonne, couleur) && continuer && this.getCase(ligne+2,colonne)==couleur){
+            coupValide=true;
+            coup=6;
+            continuer=false;
+            
+        } else if(sauterhautgauche(ligne, colonne, couleur) && continuer && this.getCase(ligne+2,colonne+2)==couleur){
+            coupValide=true;
+            coup=7;
+            continuer=false;
+            
+        } else if (sauterhautdroite(ligne, colonne, couleur) && continuer && this.getCase(ligne-2,colonne+2)==couleur){
+            coupValide=true;
+            coup=1;
+            continuer=false;
+            
+        } else if(sauterbasgauche(ligne, colonne, couleur)&& continuer && this.getCase(ligne+2,colonne-2)==couleur){
+            coupValide=true;
+            coup=5;
+            continuer=false;
+            
+        } else if(sauterbasdroite(ligne, colonne, couleur) && continuer && this.getCase(ligne-2,colonne-2)==couleur){
+            coupValide=true;
+            coup=3;
+            continuer = false;
+            
+        }
         if (!coupValide) {
             Plateau etatEchec = new Plateau(this);
-            etatEchec.setEchec(true);
+            System.out.println("echec2\n");
+            etatEchec.setEchec();
             return etatEchec;
 
         }
         //Creer un nouveau plateau et poser le pion
         Plateau nouveau = new Plateau(this);
         nouveau.modifcase(ligne, colonne, couleur);
+
+        switch (coup){ //Modification case mangee
+            case 0:
+                nouveau.modifcase(ligne,colonne+1,couleur);
+                nouveau.modifcase(ligne,colonne+2,-1);
+                break;
+            case 1:
+                nouveau.modifcase(ligne-1,colonne+1,couleur);
+                nouveau.modifcase(ligne-2,colonne+2,-1);
+                break;
+            case 2:
+                nouveau.modifcase(ligne-1,colonne,couleur);
+                nouveau.modifcase(ligne-2,colonne,-1);
+                break;
+            case 3:
+                nouveau.modifcase(ligne-1,colonne-1,couleur);
+                nouveau.modifcase(ligne-2,colonne-2,-1);
+                break;
+            case 4:
+                nouveau.modifcase(ligne,colonne-1,couleur);
+                nouveau.modifcase(ligne,colonne-2,-1);
+                break;
+            case 5:
+                nouveau.modifcase(ligne+1,colonne-1,couleur);
+                nouveau.modifcase(ligne+2,colonne-2,-1);
+                break;
+            case 6:
+                nouveau.modifcase(ligne+1,colonne,couleur);
+                nouveau.modifcase(ligne+2,colonne,-1);
+                break;
+            case 7:
+                nouveau.modifcase(ligne+1,colonne+1,couleur);
+                nouveau.modifcase(ligne+2,colonne+2,-1);
+                break;
+        }
+        System.out.println("COUP" + coup +"\n");
         return nouveau;
 
 
-
-
-
-
+        }
     }
 
- */
+ 
 
 

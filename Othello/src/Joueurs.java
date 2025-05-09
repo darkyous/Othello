@@ -9,5 +9,8 @@ public class Joueurs {
         this.couleur = couleur;
     }
 
+    public int getCouleur(){
+        return this.couleur;
+    }
 
 }
