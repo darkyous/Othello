@@ -14,16 +14,19 @@ public class PlateauTest {
     @Test
     void calculerSuccesseur(){
         Plateau plateau = new Plateau();
-        Plateau succ = plateau.calculerSuccesseur(new Joueurs("Test",1),3,2);
+        Joueurs j = new Joueurs("Test",1);
+        Plateau succ = plateau.calculerSuccesseur(j,3,2);
         succ.afficherPlateau();
-        assertFalse(succ.etatEchec());
-        plateau = succ.calculerSuccesseur(new Joueurs("Test",0),2,2);
+        assertFalse(succ.etatEchec(j));
+        Joueurs j2 = new Joueurs("Test",0);
+        plateau = succ.calculerSuccesseur(j2,2,2);
+
         plateau.afficherPlateau();
-        assertFalse(plateau.etatEchec());
+        assertFalse(plateau.etatEchec(j2));
 
     }
     @Test
-    void suuTest(){
+    void generersuccesseurTest(){
         Plateau plateau = new Plateau();
         Joueurs j=new Joueurs("Test",1);
         assertTrue(plateau.genererSuccesseurs(j).size()>0);

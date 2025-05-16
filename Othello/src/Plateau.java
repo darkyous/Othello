@@ -7,6 +7,7 @@ public class Plateau {
     private int nbpblancs; //nb pions blancs
     private int nbpnoirs; //nb pions noirs
     private boolean echec;
+    //private Joueurs joueurcourant;
 
 
     public Plateau() {
@@ -26,6 +27,7 @@ public class Plateau {
         this.nbpblancs = 2;
         this.nbpnoirs = 2;
         this.echec = false;
+        //this.joueurcourant = null;
     }
 
 
@@ -62,13 +64,17 @@ public class Plateau {
         }
     }
 
-    public boolean etatEchec() {
+    public boolean etatEchec(Joueurs joueurcourant) {
+        Plateau succ =null;
         for (int i = 0; i < this.taille; i++) {
             for (int j = 0; j < this.taille; j++) {
-
+                succ=calculerSuccesseur(joueurcourant, i,j);
+                if(!succ.echec){
+                    return false;
+                }
             }
         }
-        return false;
+        return true;
     }
 
     public int autreCouleur(int couleur) {
@@ -82,58 +88,77 @@ public class Plateau {
     }
 
     public boolean sauterhautdroite(int longueur, int largeur, int couleur) {
-        if ((this.getCase(longueur + 1, largeur - 1) != autreCouleur(couleur) && (this.getCase(longueur + 2, largeur - 2) == -1))) {//haut droite
-            return true;
+        if(largeur>=2 && largeur <this.taille && longueur >=0 && longueur<this.taille-2) {
+            if ((this.getCase(longueur + 1, largeur - 1) != autreCouleur(couleur) && (this.getCase(longueur + 2, largeur - 2) == -1))) {//haut droite
+                return true;
+            }
         }
         return false;
     }
 
     public boolean sauterdroite(int longueur, int largeur, int couleur) {//droite
-        if ((this.getCase(longueur + 1, largeur) != autreCouleur(couleur) && (this.getCase(longueur + 1, largeur) == -1))) {
-            return true;
+        System.out.println("longeur 1 : " + (longueur + 1) + " largeur1 : " + largeur + " longueur2 : " + (longueur + 2) + " largeur2 : "+ largeur);
+        if(largeur>=0 && largeur <this.taille && longueur >=0 && longueur<this.taille-2) {
+            if ((this.getCase(longueur + 1, largeur) != autreCouleur(couleur) && (this.getCase(longueur + 2, largeur) == -1))) {
+                return true;
+            }
         }
         return false;
     }
 
     public boolean sauterbasdroite(int longueur, int largeur, int couleur) {//bas droite
-        if ((this.getCase(longueur + 1, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur + 2, largeur + 2) == -1))) {
-            return true;
+        if(largeur>=0 && largeur <this.taille-2 && longueur >=0 && longueur<this.taille-2) {
+            if ((this.getCase(longueur + 1, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur + 2, largeur + 2) == -1))) {
+                return true;
+            }
         }
         return false;
     }
 
     public boolean sauterbas(int longueur, int largeur, int couleur) {//bas
-        if ((this.getCase(longueur, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur, largeur + 2) == -1))) {
-            return true;
+        if(largeur>=0 && largeur <this.taille-2 && longueur >=0 && longueur<this.taille) {
+            if ((this.getCase(longueur, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur, largeur + 2) == -1))) {
+                return true;
+            }
         }
+        //System.out.println("Case à cote(0) : "+ this.getCase(longueur, largeur + 1) + " Case plus loin(-1) : " + this.getCase(longueur, largeur + 2));
         return false;
     }
 
     public boolean sauterbasgauche(int longueur, int largeur, int couleur) {//bas gauche
-        if ((this.getCase(longueur - 1, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur + 2) == -1))) {
-            return true;
+        if(largeur>=0 && largeur <this.taille-2 && longueur >=2 && longueur<this.taille) {
+            if ((this.getCase(longueur - 1, largeur + 1) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur + 2) == -1))) {
+                return true;
+            }
         }
         return false;
     }
 
     public boolean sautergauche(int longueur, int largeur, int couleur) {
-        if ((this.getCase(longueur - 1, largeur) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur) == -1))) {
-            return true;
+        if(largeur>=0 && largeur <this.taille && longueur >=2 && longueur<this.taille) {
+            if ((this.getCase(longueur - 1, largeur) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur) == -1))) {
+                return true;
+            }
         }
         return false;
     }
 
     public boolean sauterhautgauche(int longueur, int largeur, int couleur) {
-        if ((this.getCase(longueur - 1, largeur - 1) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur - 2) == -1))) {
-            return true;
+
+        if(largeur>=2 && largeur <this.taille && longueur >=2 && longueur<this.taille) {
+            if ((this.getCase(longueur - 1, largeur - 1) != autreCouleur(couleur) && (this.getCase(longueur - 2, largeur - 2) == -1))) {
+                return true;
+            }
         }
         return false;
     }
 
 
     public boolean sauterhaut(int longueur, int largeur, int couleur) {
-        if ((this.getCase(longueur, largeur - 1) != autreCouleur(couleur) && (this.getCase(longueur, largeur - 2) == -1))) {//haut
-            return true;
+        if(largeur>=2 && largeur <this.taille && longueur >=0 && longueur<this.taille) {
+            if ((this.getCase(longueur, largeur - 1) != autreCouleur(couleur) && (this.getCase(longueur, largeur - 2) == -1))) {//haut
+                return true;
+            }
         }
         return false;
     }
@@ -171,43 +196,51 @@ public class Plateau {
         boolean coupValide = false;
         boolean continuer = true;
         int coup = -1; //Mouvement dans le sens des aiguilles d'une montre partant de 0
-
-        if (sauterhaut(ligne, colonne, couleur) && continuer && this.getCase(ligne, colonne + 2) == couleur) {
+        System.out.println("Case envoye :"+ligne +" " + colonne);
+        if (sauterhaut(ligne, colonne, couleur) && continuer && this.taille>colonne+2 && this.getCase(ligne, colonne + 2) == couleur) {
+            System.out.println(1);
             coupValide = true;
             coup = 0;
             continuer = false;
 
-        } else if (sauterbas(ligne, colonne, couleur) && continuer && this.getCase(ligne + 2, colonne) == couleur) {
+        } else if (sauterbas(ligne, colonne, couleur) && continuer && this.taille>ligne+2 && this.getCase(ligne + 2, colonne) == couleur) {
+            System.out.println(2);
             coupValide = true;
             coup = 4;
             continuer = false;
 
-        } else if (sauterdroite(ligne, colonne, couleur) && continuer && this.getCase(ligne - 2, colonne) == couleur) {
+        } else if (sauterdroite(ligne, colonne, couleur) && continuer && ligne-2>=0 && this.getCase(ligne - 2, colonne) == couleur) {
+            System.out.println(3);
             coupValide = true;
             coup = 2;
             continuer = false;
 
-        } else if (sautergauche(ligne, colonne, couleur) && continuer && this.getCase(ligne + 2, colonne) == couleur) {
+        } else if (sautergauche(ligne, colonne, couleur) && continuer && ligne+2<this.taille && this.getCase(ligne + 2, colonne) == couleur) {
+            System.out.println(4);
             coupValide = true;
             coup = 6;
             continuer = false;
 
-        } else if (sauterhautgauche(ligne, colonne, couleur) && continuer && this.getCase(ligne + 2, colonne + 2) == couleur) {
+        } else if (sauterhautgauche(ligne, colonne, couleur) && continuer && ligne+2<this.taille && colonne+2< this.taille && this.getCase(ligne + 2, colonne + 2) == couleur) {
+            System.out.println(5);
             coupValide = true;
             coup = 7;
             continuer = false;
 
-        } else if (sauterhautdroite(ligne, colonne, couleur) && continuer && this.getCase(ligne - 2, colonne + 2) == couleur) {
+        } else if (sauterhautdroite(ligne, colonne, couleur) && continuer && ligne-2>=0 && colonne+2< this.taille && this.getCase(ligne - 2, colonne + 2) == couleur) {
+            System.out.println(6);
             coupValide = true;
             coup = 1;
             continuer = false;
 
-        } else if (sauterbasgauche(ligne, colonne, couleur) && continuer && this.getCase(ligne + 2, colonne - 2) == couleur) {
+        } else if (sauterbasgauche(ligne, colonne, couleur) && continuer && ligne+2<this.taille && colonne-2>=0 && this.getCase(ligne + 2, colonne - 2) == couleur) {
+            System.out.println(7);
             coupValide = true;
             coup = 5;
             continuer = false;
 
-        } else if (sauterbasdroite(ligne, colonne, couleur) && continuer && this.getCase(ligne - 2, colonne - 2) == couleur) {
+        } else if (sauterbasdroite(ligne, colonne, couleur) && continuer && ligne-2>=0 && colonne-2>=0 && this.getCase(ligne - 2, colonne - 2) == couleur) {
+            System.out.println(8);
             coupValide = true;
             coup = 3;
             continuer = false;
@@ -264,21 +297,34 @@ public class Plateau {
 
     }
     public ArrayList<Plateau> genererSuccesseurs(Joueurs joueur) {
+        //this.joueurcourant = joueur;
         ArrayList<Plateau> sucesseurs = new ArrayList<>();
+        Plateau resultat = this;
         for (int ligne = 0; ligne < this.taille; ligne++) {
             for (int colonne = 0; colonne < this.taille; colonne++) {
+                System.out.println("a");
                if(this.getCase(ligne,colonne)== joueur.getCouleur()){
-                   Plateau resultat = this.calculerSuccesseur(joueur, ligne, colonne);
-                   resultat.afficherPlateau();
-                   if (!resultat.echec) {
-                       sucesseurs.add(resultat);
+                   System.out.println("b");
+                   for(int i=-2;i<=2;i=i+2){ //test des cases
+                       for(int j=-2;j<=2;j=j+2){
+                           if(ligne+i>0 && ligne+i<this.taille && colonne+j>0 && colonne+j<this.taille){
+                               System.out.println("c");
+                               System.out.println("Ligne : "+ (ligne+i) +" "+ ligne + " Colonne :" + (j+colonne) + " " + colonne);
+                               resultat = this.calculerSuccesseur(joueur, ligne+i, colonne+j);
+                               if (!resultat.etatEchec(joueur)) {
+                                   System.out.println("d");
+                                   sucesseurs.add(resultat);
+                               }
+                               //this.joueurcourant = joueur;
+                           }
 
+                       }
                    }
+                   resultat.afficherPlateau();
+
                }
             }
         }
-
-
         return sucesseurs;
 
     }
