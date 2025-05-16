@@ -1,5 +1,7 @@
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -29,7 +31,17 @@ public class PlateauTest {
     void generersuccesseurTest(){
         Plateau plateau = new Plateau();
         Joueurs j=new Joueurs("Test",1);
-        assertTrue(plateau.genererSuccesseurs(j).size()>0);
+        ArrayList<Plateau> succ = plateau.genererSuccesseurs(j);
+        System.out.println("Taille succ : "+succ.size());
+        assertTrue(succ.size()>0);
+        System.out.println("");
+        for(Plateau p:succ){
+            p.afficherPlateau();
+            System.out.println("");
+            System.out.println("");
+        }
+
+
 
 
     }
