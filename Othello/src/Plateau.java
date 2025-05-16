@@ -259,43 +259,43 @@ public class Plateau {
 
         switch (coup) { //Modification case mangee
             case 0:
-                nouveau.modifcase(ligne, colonne - 1, couleur);
-                nouveau.modifcase(ligne, colonne - 2, couleur);
+                nouveau.modifcase(ligne, colonne + 1, couleur);
+                nouveau.modifcase(ligne, colonne + 2, couleur);
                 nouveau.modifcase(ligne,colonne,-1);
                 break;
             case 1:
-                nouveau.modifcase(ligne + 1, colonne - 1, couleur);
-                nouveau.modifcase(ligne + 2, colonne - 2, -1);
-                nouveau.modifcase(ligne,colonne,-1);
-                break;
-            case 2:
-                nouveau.modifcase(ligne + 1, colonne, couleur);
-                nouveau.modifcase(ligne + 2, colonne, -1);
-                nouveau.modifcase(ligne,colonne,-1);
-                break;
-            case 3:
-                nouveau.modifcase(ligne + 1, colonne + 1, couleur);
-                nouveau.modifcase(ligne + 2, colonne + 2, -1);
-                nouveau.modifcase(ligne,colonne,-1);
-                break;
-            case 4:
-                nouveau.modifcase(ligne, colonne + 1, couleur);
-                nouveau.modifcase(ligne, colonne + 2, -1);
-                nouveau.modifcase(ligne,colonne,-1);
-                break;
-            case 5:
                 nouveau.modifcase(ligne - 1, colonne + 1, couleur);
                 nouveau.modifcase(ligne - 2, colonne + 2, -1);
                 nouveau.modifcase(ligne,colonne,-1);
                 break;
-            case 6:
+            case 2:
                 nouveau.modifcase(ligne - 1, colonne, couleur);
                 nouveau.modifcase(ligne - 2, colonne, -1);
                 nouveau.modifcase(ligne,colonne,-1);
                 break;
-            case 7:
+            case 3:
                 nouveau.modifcase(ligne - 1, colonne - 1, couleur);
                 nouveau.modifcase(ligne - 2, colonne - 2, -1);
+                nouveau.modifcase(ligne,colonne,-1);
+                break;
+            case 4:
+                nouveau.modifcase(ligne, colonne - 1, couleur);
+                nouveau.modifcase(ligne, colonne - 2, -1);
+                nouveau.modifcase(ligne,colonne,-1);
+                break;
+            case 5:
+                nouveau.modifcase(ligne + 1, colonne - 1, couleur);
+                nouveau.modifcase(ligne + 2, colonne - 2, -1);
+                nouveau.modifcase(ligne,colonne,-1);
+                break;
+            case 6:
+                nouveau.modifcase(ligne + 1, colonne, couleur);
+                nouveau.modifcase(ligne + 2, colonne, -1);
+                nouveau.modifcase(ligne,colonne,-1);
+                break;
+            case 7:
+                nouveau.modifcase(ligne + 1, colonne + 1, couleur);
+                nouveau.modifcase(ligne + 2, colonne + 2, -1);
                 nouveau.modifcase(ligne,colonne,-1);
                 break;
         }
