@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class PlateauTest {
 
     @org.junit.jupiter.api.Test
-    void afficherPlateau() { //aa
+     void afficherPlateau() { //aa
         Plateau plateau = new Plateau();
         plateau.afficherPlateau();
     }
@@ -17,14 +17,15 @@ public class PlateauTest {
     void calculerSuccesseur(){
         Plateau plateau = new Plateau();
         Joueurs j = new Joueurs("Test",1);
-        Plateau succ = plateau.calculerSuccesseur(j,3,2);
+        Plateau succ = plateau.calculerSuccesseur(j,4,3,0);
+        succ.modifcase(5,7,1);
         succ.afficherPlateau();
-        assertFalse(succ.etatEchec(j));
-        Joueurs j2 = new Joueurs("Test",0);
-        plateau = succ.calculerSuccesseur(j2,2,2);
 
-        plateau.afficherPlateau();
-        assertFalse(plateau.etatEchec(j2));
+        assertFalse(succ.getEchec()); //peut sauter en haut
+        Joueurs j2 = new Joueurs("Test",0);
+        succ = plateau.calculerSuccesseur(j2,3,3,0);
+        succ.afficherPlateau();
+        assertTrue(succ.getEchec()); //peut pas sauter en haut
 
     }
     @Test
