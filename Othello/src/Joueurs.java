@@ -13,4 +13,8 @@ public class Joueurs {
         return this.couleur;
     }
 
+    public String getNom(){
+        return this.nom;
+    }
+
 }

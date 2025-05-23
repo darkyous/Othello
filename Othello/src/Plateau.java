@@ -172,8 +172,50 @@ public class Plateau {
         this.echec = autre.echec;
     }
 
-    public Plateau calculerSuccesseur(Joueurs joueur, int ligne, int colonne, int coup) { //coup sens horaire
+    public void setnbblanc(int i){
+        this.nbpblancs = i;
+    }
 
+    public void setnbboirs(int i){
+        this.nbpnoirs = i;
+    }
+
+    public int getNbpblancs(){
+        return this.nbpblancs;
+    }
+
+    public int getNbpnoirs(){
+        return this.nbpnoirs;
+    }
+
+    public int getnbpcouleur(int couleur){
+        if(couleur==1){
+            return getNbpnoirs();
+        } else {
+            return getNbpblancs();
+        }
+    }
+
+    public void setpiontcouleur(int couleur, int i){
+        if(couleur==1){
+            this.setnbboirs(i);
+        } else {
+            this.setnbblanc(i);
+        }
+    }
+
+    public int getGagnant(){
+        if(this.getNbpnoirs()>this.getNbpblancs()){
+            return 1;
+        } else if(this.getNbpnoirs()<this.getNbpblancs()){
+            return 0;
+        } else {
+            return -1;
+        }
+    }
+
+
+    public Plateau calculerSuccesseur(Joueurs joueur, int ligne, int colonne, int coup) { //coup sens horaire
 
 
         Plateau nouveau = new Plateau(this);
@@ -186,6 +228,8 @@ public class Plateau {
                     nouveau.modifcase(ligne - 2, colonne, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
@@ -195,6 +239,8 @@ public class Plateau {
                     nouveau.modifcase(ligne - 2, colonne  +  2, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
@@ -204,6 +250,8 @@ public class Plateau {
                 nouveau.modifcase(ligne, colonne + 2, couleur);
                 nouveau.modifcase(ligne,colonne,-1);
                 nouveau.setEchec(false);
+                nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
 
@@ -214,6 +262,8 @@ public class Plateau {
                     nouveau.modifcase(ligne + 2, colonne + 2, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
@@ -224,6 +274,8 @@ public class Plateau {
                     nouveau.modifcase(ligne + 2, colonne, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
@@ -233,6 +285,8 @@ public class Plateau {
                     nouveau.modifcase(ligne  +  2, colonne - 2, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
@@ -242,6 +296,8 @@ public class Plateau {
                     nouveau.modifcase(ligne, colonne - 2, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
@@ -251,6 +307,8 @@ public class Plateau {
                     nouveau.modifcase(ligne  -  2, colonne  -  2, couleur);
                     nouveau.modifcase(ligne,colonne,-1);
                     nouveau.setEchec(false);
+                    nouveau.setpiontcouleur(joueur.getCouleur(), nouveau.getnbpcouleur(joueur.getCouleur())+1);
+                    nouveau.setpiontcouleur(autreCouleur(joueur.getCouleur()), nouveau.getnbpcouleur(autreCouleur(joueur.getCouleur())-1));
                     System.out.println("Cas :"+ coup);
                 }
                 break;
