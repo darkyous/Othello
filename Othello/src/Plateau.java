@@ -312,6 +312,7 @@ public class Plateau {
                     System.out.println("Cas :"+ coup);
                 }
                 break;
+
         }
         //System.out.println("COUP" + coup + "\n");
         return nouveau;
@@ -341,6 +342,16 @@ public class Plateau {
 
     }
 }
+
+/*
+* HEURISTIQUES:
+*
+*_différence entre couleurs de pions
+* _difference pions - pions isoles
+* _difference pions avec les 4 coins qui comptent plus
+* _
+*
+* */
 
 
 
