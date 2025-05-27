@@ -43,16 +43,16 @@ public class Jeu {
         while(!jeuTermine){
             if(humain1){
                 this.plateau.afficherPlateau();
-                while(coup1[0] <0 || coup1[0] > 7){
+                while(coup1[0] <0 || coup1[0] > 8){
                     System.out.println("Entrer ligne du pion a deplacer");
                     coup1[0] = scanner.nextInt();
                 }
-                while(coup1[1] <0 || coup1[0] > 7){
+                while(coup1[1] <0 || coup1[0] > 8){
                     System.out.println("Entrer colonne du pion a deplacer");
                     coup1[1] = scanner.nextInt();
                 }
-                while(coup1[2] <0 || coup1[2] > 7){
-                    System.out.println("Entrer coup a jouer:\n0: haut\n1: haut droite\n2: droite\n3: bas droite\n4: bas\n5: bas gauche\n6: gauche\n7:haut gauche");
+                while(coup1[2] <0 || coup1[2] > 8){
+                    System.out.println("Entrer coup a jouer:\n0: haut\n1: haut droite\n2: droite\n3: bas droite\n4: bas\n5: bas gauche\n6: gauche\n7:haut gauche\n8: passer");
                     coup1[2] = scanner.nextInt();
                 }
                 this.plateau = this.plateau.calculerSuccesseur(j1,coup1[0],coup1[1],coup1[2]);
@@ -61,15 +61,15 @@ public class Jeu {
 
             if(humain2 && !this.jeuTermine){
                 this.plateau.afficherPlateau();
-                while(coup2[0] <0 || coup2[0] > 7){
+                while(coup2[0] <0 || coup2[0] > 8){
                     System.out.println("Entrer ligne du pion a deplacer");
                     coup2[0] = scanner.nextInt();
                 }
-                while(coup2[1] <0 || coup2[0] > 7){
+                while(coup2[1] <0 || coup2[0] > 8){
                     System.out.println("Entrer colonne du pion a deplacer");
                     coup2[1] = scanner.nextInt();
                 }
-                while(coup2[2] <0 || coup2[2] > 7){
+                while(coup2[2] <0 || coup2[2] > 8){
                     System.out.println("Entrer coup a jouer:\n0: haut\n1: haut droite\n2: droite\n3: bas droite\n4: bas\n5: bas gauche\n6: gauche\n7:haut gauche");
                     coup2[2] = scanner.nextInt();
                 }
@@ -92,6 +92,71 @@ public class Jeu {
         }
     }
 
+
+
+
+
+    public Joueurs autreJoueur(Joueurs j){
+        if(j.equals(j1)){
+            return j2;
+        } else {
+            return j1;
+        }
+    }
+
+    /* public Plateau minimaxAlphaBeta(Plateau plateau, int profondeur, Joueurs joueur, int courant, int adv) { //joueur ocurant alpha, adversaire beta
+        // Si profondeur 0 ou plus aucun coup possible, on retourne l'état courant
+        int alpha = -65; int beta = 65; //65 car on peut avoir max 64 points
+        if (courant>alpha){
+            alpha = courant;
+        }
+
+        if(adv<beta){
+            beta = adv;
+        }
+        if (profondeur == 0 || plateau.genererSuccesseurs(joueur).isEmpty()) {
+            return plateau;
+        }
+
+        ArrayList<Plateau> successeurs = plateau.genererSuccesseurs(joueur);
+        Plateau meilleurEtat = null;
+
+        if (joueur.getCouleur() == 1) { // machine
+            int meilleurScore = Integer.MIN_VALUE;
+            for (Plateau successeur : successeurs) {
+                int score = eval0(successeur, joueur.getCouleur());
+                if (score > meilleurScore) {
+                    meilleurScore  = score;
+                    meilleurEtat   = successeur;
+                }
+            }
+        } else {    // adversaire
+            int meilleurScore = Integer.MAX_VALUE;
+            for (Plateau successeur : successeurs) {
+                int score = eval0(successeur, joueur.getCouleur());
+                if (score < meilleurScore) {
+                    meilleurScore  = score;
+                    meilleurEtat   = successeur;
+                }
+            }
+        }
+
+        return meilleurEtat;
+    }*/
+
+    public void mesurerTempsCalculAlphaBeta(int profondeur, Joueurs joueur) {
+        long debut = System.nanoTime();
+
+        // Appel de la fonction minimax avec élagage alpha-bêta pour calculer le meilleur coup
+        Plateau meilleurCoup = joueur.minimax(plateau, profondeur);
+
+        long fin = System.nanoTime();
+        long tempsExecution = fin - debut;
+
+        System.out.println("Temps de calcul pour la profondeur " + profondeur + " avec elagage alpha-bêta : " + tempsExecution + " nanosecondes.");
+    }
+
+
 }
 
 
@@ -117,20 +182,7 @@ public class Jeu {
 
 
 /*
-public int eval0(Plateau plateau, int couleur) {
-    int score = 0;
 
-    Compter le nombre de pions pour chaque joueur
-    int nbNoirs = plateau.getNbpnoirs();  // Pions noirs (IA)
-    int nbBlancs = plateau.getNbpblancs(); // Pions blancs (adversaire)
-
-    if (couleur == 1) { // L'IA joue les noirs
-        score = nbNoirs - nbBlancs; // Plus l'IA a de pions, mieux c'est
-    } else { // L'IA joue les blancs
-        score = nbBlancs - nbNoirs; // Plus l'IA a de pions, mieux c'est
-    }
-    return score;
-}
 
 
 
@@ -138,37 +190,7 @@ public int eval0(Plateau plateau, int couleur) {
 
  */
 /*
-public Plateau minimax(Plateau plateau, int profondeur, int couleur) {
-    // Si profondeur 0 ou plus aucun coup possible, on retourne l'état courant
-    if (profondeur == 0 || plateau.genererSuccesseurs(couleur).isEmpty()) {
-        return plateau;
-    }
 
-    List<Plateau> successeurs = plateau.genererSuccesseurs(couleur);
-    Plateau meilleurEtat = null;
-
-    if (couleur == 1) { // IA (maximiseur)
-        int meilleurScore = Integer.MIN_VALUE;
-        for (Plateau successeur : successeurs) {
-            int score = eval0(successeur, couleur);
-            if (score > meilleurScore) {
-                meilleurScore  = score;
-                meilleurEtat   = successeur;
-            }
-        }
-    } else {          // Adversaire (minimiseur)
-        int meilleurScore = Integer.MAX_VALUE;  // <-- initialisation corrigée !
-        for (Plateau successeur : successeurs) {
-            int score = eval0(successeur, couleur);
-            if (score < meilleurScore) {
-                meilleurScore  = score;
-                meilleurEtat   = successeur;
-            }
-        }
-    }
-
-    return meilleurEtat;
-}
 
 
 /*public Plateau minimaxAlphaBeta(Plateau plateau, int profondeur, int couleur, int alpha, int beta) {
@@ -219,17 +241,6 @@ public Plateau minimax(Plateau plateau, int profondeur, int couleur) {
 
 
 
-public void mesurerTempsCalculAlphaBeta(int profondeur) {
-    long debut = System.nanoTime();
-
-    // Appel de la fonction minimax avec élagage alpha-bêta pour calculer le meilleur coup
-    Plateau meilleurCoup = minimaxAlphaBeta(plateau, profondeur, 1, Integer.MIN_VALUE, Integer.MAX_VALUE);
-
-    long fin = System.nanoTime();
-    long tempsExecution = fin - debut;
-
-    System.out.println("Temps de calcul pour la profondeur " + profondeur + " avec élagage alpha-bêta : " + tempsExecution + " nanosecondes.");
-}
 
 
 

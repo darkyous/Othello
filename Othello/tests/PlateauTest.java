@@ -17,8 +17,9 @@ public class PlateauTest {
     void calculerSuccesseur(){
         Plateau plateau = new Plateau();
         Joueurs j = new Joueurs("Test",1);
+        plateau.afficherPlateau();
         Plateau succ = plateau.calculerSuccesseur(j,4,3,0);
-        succ.modifcase(5,7,1);
+        //succ.modifcase(5,7,1);
         succ.afficherPlateau();
 
         assertFalse(succ.getEchec()); //peut sauter en haut
