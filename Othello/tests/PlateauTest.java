@@ -28,6 +28,11 @@ public class PlateauTest {
         succ.afficherPlateau();
         assertTrue(succ.getEchec()); //peut pas sauter en haut
 
+        plateau.modifcase(2,1,1);
+        plateau.modifcase(1,1,0);
+        plateau.afficherPlateau();
+        assertTrue(plateau.sauterhaut(1,1,1));
+
     }
     @Test
     void generersuccesseurTest(){
@@ -43,8 +48,20 @@ public class PlateauTest {
             System.out.println("");
         }
 
+    }
 
-
-
+    @Test
+    void minimax(){
+        Plateau plateau = new Plateau();
+        Joueurs j = new Joueurs("Test",1);
+        plateau.afficherPlateau();
+        Plateau res = j.minimax(plateau,5);
+        res.afficherPlateau();
+        plateau.modifcase(3,2,0);
+        plateau.modifcase(3,1,0);
+        plateau.setpiontcouleur(0,plateau.getNbpblancs()+2);
+        plateau.afficherPlateau();
+        res = j.minimax(plateau,0);
+        res.afficherPlateau();
     }
 }
