@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+import static java.lang.Math.abs;
 import static java.lang.Thread.sleep;
 
 public class Jeu {
@@ -68,6 +69,10 @@ public class Jeu {
         this.humain1=j1humain;
         this.humain2=j2humain;
         jeuTermine = false;
+    }
+
+    public Jeu(int i){
+        //vide juste pour tests
     }
 
     public int getDifficulteIA1(){
@@ -252,6 +257,65 @@ public class Jeu {
         }
     }
 
+    public int comparerEvals(MethodeEvaluations eval1, MethodeEvaluations eval2, int profondeur) {
+        Joueurs j1 = new Joueurs("j1", 1);
+        Joueurs j2 = new Joueurs("j2", 0);
+        Plateau plateau = new Plateau();
+
+
+        int joueurcourant = -1; //-1 pour joueur 1 et 1 pour j2
+        boolean jeuTermine = false;
+        while (!jeuTermine) {
+            if (joueurcourant == 0) {
+                plateau = j1.minimax(plateau, profondeur, eval1);
+            } else {
+                plateau = j2.minimax(plateau, profondeur, eval2);
+            }
+            jeuTermine = plateau.jeuTermine();
+            joueurcourant = plateau.autreCouleur(joueurcourant);
+        }
+
+        int gagnant = plateau.getGagnant();
+        if (gagnant == 1) {
+            //System.out.println("eval1 gagne");
+            return 1;
+        } else if (gagnant == 0) {
+            //System.out.println("eval2 gagne");
+            return 2;
+        } else {
+            //System.out.println("equivalent");
+            return 0;
+        }
+    }
+
+    public void meilleureEval(MethodeEvaluations eval1, MethodeEvaluations eval2) {
+        int scoree1 = 0;
+        int scoree2 = 0;
+        int profondeur = 1;
+        int gagnant;
+        while(abs(scoree2-scoree1)<2 || profondeur<10){ //tant que pas au moins 2 pts de difference, continue a tester, verifier aussi la profondeur
+                gagnant = comparerEvals(eval1, eval2, profondeur);
+                if(gagnant==1){ //partie 1
+                    scoree1++;
+                } else if(gagnant==2){
+                    scoree2++;
+                }
+                gagnant = comparerEvals(eval2, eval1, profondeur);
+                if(gagnant==1){ //partie 2
+                    scoree1++;
+                } else if(gagnant==2){
+                    scoree2++;
+                }
+            profondeur++;
+        }
+        if(profondeur==9){
+            System.out.println("eval equivalentes");
+        } else if(scoree1>scoree2){
+            System.out.println("eval1 meilleure");
+        } else {
+            System.out.println("eval2 meilleure");
+        }
+    }
 
 
 
