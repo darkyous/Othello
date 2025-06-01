@@ -288,12 +288,44 @@ public class Jeu {
         }
     }
 
+    public int comparerEvals_monte_carlo(MethodeEvaluations eval1, int profondeur, int nbsim) {
+        Joueurs j1 = new Joueurs("j1", 1);
+        Joueurs j2 = new Joueurs("j2", 0);
+        Plateau plateau = new Plateau();
+
+
+        int joueurcourant = -1; //-1 pour joueur 1 et 1 pour j2
+        boolean jeuTermine = false;
+        while (!jeuTermine) {
+            if (joueurcourant == 0) {
+                plateau = j1.minimax(plateau, profondeur, eval1);
+            } else {
+                plateau = j2.minimax_monte_carlo(plateau, nbsim);
+            }
+            jeuTermine = plateau.jeuTermine();
+            joueurcourant = plateau.autreCouleur(joueurcourant);
+        }
+
+        int gagnant = plateau.getGagnant();
+        if (gagnant == 1) {
+            //System.out.println("eval1 gagne");
+            return 1;
+        } else if (gagnant == 0) {
+            //System.out.println("eval2 gagne");
+            return 2;
+        } else {
+            //System.out.println("equivalent");
+            return 0;
+        }
+    }
+
     public void meilleureEval(MethodeEvaluations eval1, MethodeEvaluations eval2) {
         int scoree1 = 0;
         int scoree2 = 0;
         int profondeur = 1;
         int gagnant;
-        while(abs(scoree2-scoree1)<2 || profondeur<10){ //tant que pas au moins 2 pts de difference, continue a tester, verifier aussi la profondeur
+        while(abs(scoree2-scoree1)<2 && profondeur<10){ //tant que pas au moins 2 pts de difference, continue a tester, verifier aussi la profondeur
+            System.out.println(profondeur);
                 gagnant = comparerEvals(eval1, eval2, profondeur);
                 if(gagnant==1){ //partie 1
                     scoree1++;
@@ -301,19 +333,51 @@ public class Jeu {
                     scoree2++;
                 }
                 gagnant = comparerEvals(eval2, eval1, profondeur);
-                if(gagnant==1){ //partie 2
+                if(gagnant==2){ //partie 2 (on invrse l ordre des joeurs)
                     scoree1++;
-                } else if(gagnant==2){
+                } else if(gagnant==1){
                     scoree2++;
                 }
             profondeur++;
         }
-        if(profondeur==9){
+        System.out.println("score 1 "+scoree1);
+        System.out.println("score 2 "+scoree2);
+        if(profondeur==10){
             System.out.println("eval equivalentes");
         } else if(scoree1>scoree2){
             System.out.println("eval1 meilleure");
         } else {
             System.out.println("eval2 meilleure");
+        }
+    }
+
+    public void meilleureEval_monteCarlo(MethodeEvaluations eval1, int nbsim, int profondeur) {
+        int scoree1 = 0;
+        int scoree2 = 0;
+        int gagnant;
+        while(abs(scoree2-scoree1)<2 && profondeur<10){ //tant que pas au moins 2 pts de difference, continue a tester, verifier aussi la profondeur
+            gagnant = comparerEvals_monte_carlo(eval1, profondeur, nbsim);
+            if(gagnant==1){ //partie 1
+                scoree1++;
+            } else if(gagnant==2){
+                scoree2++;
+            }
+            gagnant = comparerEvals_monte_carlo(eval1, profondeur, nbsim);
+            if(gagnant==1){ //partie 2 (on inverse pas l ordre des joueurs ici)
+                scoree1++;
+            } else if(gagnant==2){
+                scoree2++;
+            }
+            profondeur++;
+        }
+        System.out.println("score 1 "+scoree1);
+        System.out.println("score 2 "+scoree2);
+        if(profondeur==10){
+            System.out.println("eval equivalentes");
+        } else if(scoree1>scoree2){
+            System.out.println("eval1 meilleure");
+        } else {
+            System.out.println("monte carlo meilleure");
         }
     }
 

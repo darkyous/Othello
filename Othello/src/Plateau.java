@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Plateau {
     private final int taille = 8;
@@ -257,15 +258,7 @@ public class Plateau {
         }
     }
 
-    public int getGagnant(){
-        if(this.getNbpnoirs()>this.getNbpblancs()){
-            return 1;
-        } else if(this.getNbpnoirs()<this.getNbpblancs()){
-            return 0;
-        } else {
-            return -1;
-        }
-    }
+
 
     public int eval0(Plateau plateau, int couleur) { //evaluation selon la difference de pts
         int score = 0;
@@ -280,25 +273,6 @@ public class Plateau {
         return score;
     }
 
-    public int nbPionsennemisalentours(int longueur, int largeur,int couleur){
-        int compteur = 0;
-
-        for (int k = -1; k <= 1; k++) {
-            for (int n = -1; n <= 1; n++) {
-                int i = longueur + k;
-                int j = largeur + n;
-                if (k == 0 && n == 0) continue;
-
-
-                if (i >= 0 && i < 8 && j >= 0 && j < 8) {
-                    if (getCase(i, j) == autreCouleur(couleur)) { //ajoute un si pion d autre couleur autour
-                        compteur++;
-                    }
-                }
-            }
-        }
-        return compteur;
-    }
 
 
     public Plateau calculerSuccesseur(Joueurs joueur, int ligne, int colonne, int coup) { //coup sens horaire
@@ -579,8 +553,77 @@ public class Plateau {
 
     }
 
+    public ArrayList<Integer> coupsPossibles(int couleur,int ligne, int colonne) {
+        ArrayList<Integer> coupsPossibles = new ArrayList<>();
+
+        if (ligne>0 && sauterhaut(ligne - 1, colonne, couleur) && getCase(ligne - 1, colonne) == autreCouleur(couleur)) {
+           coupsPossibles.add(0);
+        }
+        if (ligne>0 && colonne<7 && sauterhautdroite(ligne - 1, colonne + 1, couleur) && getCase(ligne - 1, colonne + 1) == autreCouleur(couleur)) {
+          coupsPossibles.add(1);
+        }
+        if (colonne<7 && sauterdroite(ligne, colonne + 1, couleur) && getCase(ligne, colonne + 1) == autreCouleur(couleur)) {
+            coupsPossibles.add(2);
+        }
+        if (colonne<7 && ligne<7 && sauterbasdroite(ligne + 1, colonne + 1, couleur) && getCase(ligne + 1, colonne + 1) == autreCouleur(couleur)) {
+        coupsPossibles.add(3);}
+        if (ligne<7 && sauterbas(ligne + 1, colonne, couleur) && getCase(ligne + 1, colonne) == autreCouleur(couleur)) {
+        coupsPossibles.add(4);}
+        if (ligne<7 && colonne>0 && sauterbasgauche(ligne + 1, colonne - 1, couleur) && getCase(ligne + 1, colonne - 1) == autreCouleur(couleur)) {
+        coupsPossibles.add(5);}
+        if (colonne>0 && sautergauche(ligne, colonne - 1, couleur) && getCase(ligne, colonne - 1) == autreCouleur(couleur)) {
+        coupsPossibles.add(6);}
+        if (colonne>0 && ligne > 0 && sauterhautgauche(ligne - 1, colonne - 1, couleur) && getCase(ligne - 1, colonne - 1) == autreCouleur(couleur)) {
+        coupsPossibles.add(7);}
+
+        coupsPossibles.add(8);
+        return coupsPossibles;
+    }
+
     public Joueurs getJoueurcourant(){
         return this.joueurcourant;
+    }
+
+    public int jeuAleatoire(int joueur,int max){
+        Random rand = new Random();
+         //arrete les parties au tour max, juste la pour ne pas faire exploser mon PC
+        int ligne=-1; int colonne=-1; int coup; ArrayList<Integer> coupsPossibles; int gagnant;
+        rand.setSeed(System.currentTimeMillis());
+        while(ligne<0 || colonne<0 || colonne>7 || ligne>7 || this.getCase(ligne,colonne)!=joueur){ //choisi case aleatoire jusqu a ce qu on tombe sur une a nous
+            ligne=rand.nextInt(7);
+            //System.out.println("ligne " + ligne);
+            colonne=rand.nextInt(7);
+
+        }
+        //System.out.println("ligne, colonne "+ ligne + "" + colonne);
+        //System.out.println("joueur " + joueur);
+        coupsPossibles = this.coupsPossibles(joueur,ligne,colonne);
+        coup=rand.nextInt(coupsPossibles.size());
+        coup = coupsPossibles.get(coup);
+        //System.out.println("coup choisi"+coup);
+        Plateau nouveau = this.calculerSuccesseur(joueur,ligne,colonne,coup);
+        //nouveau.afficherPlateau();
+        //System.out.println(max);
+
+        if(nouveau.getEchec() || nouveau.jeuTermine() || max==0){
+            gagnant = nouveau.getGagnant();
+            //System.out.println("noirs "+ nouveau.getNbpnoirs());
+            //System.out.println("blanc "+ nouveau.getNbpblancs());
+            //System.out.println("gagnant " + gagnant);
+            return gagnant;
+        } else {
+            return nouveau.jeuAleatoire(nouveau.autreCouleur(joueur),max-1);
+        }
+    }
+
+    public int getGagnant(){
+        if(nbpblancs>nbpnoirs){
+            return 0;
+        }
+        if(nbpnoirs>nbpblancs){
+            return 1;
+        }
+        return -1; //egalite
     }
 
     public boolean jeuTermine(){
@@ -602,15 +645,8 @@ public class Plateau {
     }
 }
 
-/*
-* HEURISTIQUES:
-*
-*_différence entre couleurs de pions
-* _difference pions - pions isoles
-* _difference pions avec les 4 coins qui comptent plus
-* _
-*
-* */
+
+
 
 
 

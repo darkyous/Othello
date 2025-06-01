@@ -38,4 +38,18 @@ public class Evaluations {
         return score;
     }
 
+    public static int eval0_monte_carlo(Plateau plateau, int couleur, int nbsim) {
+
+        int score = 0; double proba;
+            for(int i =0; i<nbsim; i++) { //genere nbsim partir aleatoire et augmente le socre si le joueur gagne
+                if (plateau.jeuAleatoire(couleur,124) == couleur) {
+                    score++;
+                }
+            }
+
+        proba = ((double) score / nbsim) * 100; //pourcentage por eviter de devoir renvoyer un flat
+        return (int)(proba * 2 - 1);//formule dans le cours
+
+    }
+
 }

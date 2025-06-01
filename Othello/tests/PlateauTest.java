@@ -64,4 +64,16 @@ public class PlateauTest {
         res = j.minimax(plateau,0);
         res.afficherPlateau();
     }
+
+    @Test
+    void coupPossible(){
+        Plateau plateau = new Plateau();
+        plateau.coupsPossibles(3,4,1);
+    }
+
+    @Test
+    void testJeuALeatoire(){
+        Plateau plateau = new Plateau();
+        System.out.println(plateau.jeuAleatoire(1,100));
+    }
 }
