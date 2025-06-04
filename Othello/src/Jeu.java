@@ -14,7 +14,7 @@ public class Jeu {
     int difficulteIA2;
     boolean delai;
 
-    public Jeu(){
+    public Jeu(){ //INitialise un jeu, en demandant les infos des joueurs (noms,couleur), des IAs
         this.setJoueurHumain();
         boolean j1humain = this.humain1;
         boolean j2humain = this.humain2;
@@ -72,7 +72,7 @@ public class Jeu {
     }
 
     public Jeu(int i){
-        //vide juste pour tests
+        //vide juste pour tests pour eviter l'initialisation
     }
 
     public int getDifficulteIA1(){
@@ -83,7 +83,7 @@ public class Jeu {
         return difficulteIA2;
     }
 
-    public void jouer(){
+    public void jouer(){ //demarre le jeu, demande les coups et affiche le plateau jusqu'à ce que le jeu soit fini, si coup invalide jeu fini
         int[] coup1 = {-1,-1,-1}; //ligne, colonne, coup
         int[] coup2 = {-1,-1,-1};
         Scanner scanner=new Scanner(System.in);
@@ -117,7 +117,7 @@ public class Jeu {
                         throw new RuntimeException(e);
                     }
                 }
-                this.plateau = this.j1.minimax(this.plateau,this.difficulteIA1);
+                this.plateau = this.j1.minimax(this.plateau,this.getDifficulteIA1()*this.getDifficulteIA1());
                 this.plateau.afficherPlateau();
             }
 
@@ -144,7 +144,7 @@ public class Jeu {
                     this.jeuTermine = this.plateau.getEchec();
                     this.plateau.afficherPlateau();
                     this.affichercoup(j2.getNom(),coup1[0],coup1[1],coup1[2]);
-                } else {
+                } else { //IA qui joue
                     if(this.delai){
                         try {
                             sleep(5000);
@@ -152,7 +152,7 @@ public class Jeu {
                             throw new RuntimeException(e);
                         }
                     }
-                    this.plateau = this.j2.minimax(this.plateau,this.difficulteIA2);
+                    this.plateau = this.j2.minimax(this.plateau,this.getDifficulteIA2()*this.getDifficulteIA2());
                     this.plateau.afficherPlateau();
                 }
             }
@@ -164,7 +164,7 @@ public class Jeu {
 
     }
 
-    public void afficherGagnant(){
+    public void afficherGagnant(){ //affiche le gagnant du jeu
         this.plateau.afficherPlateau();
         if(this.plateau.getGagnant()==1){ //noir qui gagne
             System.out.println(this.j1.getNom()+" a gagne avec "+this.plateau.getNbpnoirs()+" pions!");
@@ -175,7 +175,7 @@ public class Jeu {
         }
     }
 
-    public void affichercoup(String nom,int ligne, int colonne, int coup){
+    public void affichercoup(String nom,int ligne, int colonne, int coup){ //affiche le coup rentre par l utilisateur
         StringBuilder msg = new StringBuilder();
         msg.append(nom + " a joue ");
         switch(coup){
@@ -257,13 +257,13 @@ public class Jeu {
         }
     }
 
-    public int comparerEvals(MethodeEvaluations eval1, MethodeEvaluations eval2, int profondeur) {
+    public int comparerEvals(MethodeEvaluations eval1, MethodeEvaluations eval2, int profondeur) { //Compare deux evaluation passe en param en les faisant s affronter
         Joueurs j1 = new Joueurs("j1", 1);
         Joueurs j2 = new Joueurs("j2", 0);
         Plateau plateau = new Plateau();
 
 
-        int joueurcourant = -1; //-1 pour joueur 1 et 1 pour j2
+        int joueurcourant = 1;
         boolean jeuTermine = false;
         while (!jeuTermine) {
             if (joueurcourant == 0) {
@@ -288,13 +288,13 @@ public class Jeu {
         }
     }
 
-    public int comparerEvals_monte_carlo(MethodeEvaluations eval1, int profondeur, int nbsim) {
-        Joueurs j1 = new Joueurs("j1", 1);
+    public int comparerEvals_monte_carlo(MethodeEvaluations eval1, int profondeur, int nbsim) { //compare une eval en param avec la methode de monte carlo en les faisant s affronter
+        Joueurs j1 = new Joueurs("j1", 1); //eval1
         Joueurs j2 = new Joueurs("j2", 0);
         Plateau plateau = new Plateau();
 
 
-        int joueurcourant = -1; //-1 pour joueur 1 et 1 pour j2
+        int joueurcourant = 1;
         boolean jeuTermine = false;
         while (!jeuTermine) {
             if (joueurcourant == 0) {
@@ -319,7 +319,7 @@ public class Jeu {
         }
     }
 
-    public void meilleureEval(MethodeEvaluations eval1, MethodeEvaluations eval2) {
+    public void meilleureEval(MethodeEvaluations eval1, MethodeEvaluations eval2) { //affiche l eval qui gagne le plus sur 10 parties ou obtient 2 pts de différence avec l'autre
         int scoree1 = 0;
         int scoree2 = 0;
         int profondeur = 1;
@@ -351,11 +351,12 @@ public class Jeu {
         }
     }
 
-    public void meilleureEval_monteCarlo(MethodeEvaluations eval1, int nbsim, int profondeur) {
+    public void meilleureEval_monteCarlo(MethodeEvaluations eval1, int nbsim, int profondeur) {//affiche l eval qui gagne le plus sur 10 parties ou obtient 2 pts de différence avec la methode de monte carlo
         int scoree1 = 0;
         int scoree2 = 0;
         int gagnant;
-        while(abs(scoree2-scoree1)<2 && profondeur<10){ //tant que pas au moins 2 pts de difference, continue a tester, verifier aussi la profondeur
+        int nbpartie=0;
+        while(abs(scoree2-scoree1)<2 && nbpartie<10){ //tant que pas au moins 2 pts de difference, continue a tester, verifier aussi la profondeur
             gagnant = comparerEvals_monte_carlo(eval1, profondeur, nbsim);
             if(gagnant==1){ //partie 1
                 scoree1++;
@@ -368,11 +369,11 @@ public class Jeu {
             } else if(gagnant==2){
                 scoree2++;
             }
-            profondeur++;
+            nbpartie++;
         }
         System.out.println("score 1 "+scoree1);
         System.out.println("score 2 "+scoree2);
-        if(profondeur==10){
+        if(nbpartie==10){
             System.out.println("eval equivalentes");
         } else if(scoree1>scoree2){
             System.out.println("eval1 meilleure");
@@ -386,108 +387,6 @@ public class Jeu {
 
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-
-
-
-
-
-
- */
-/*
-
-
-
-/*public Plateau minimaxAlphaBeta(Plateau plateau, int profondeur, int couleur, int alpha, int beta) {
-    // Vérification de la fin de la partie : profondeur atteinte ou aucun coup valide
-    if (profondeur == 0 || plateau.genererSuccesseurs(couleur).isEmpty()) {
-        return plateau; // Retourner l'état actuel si la profondeur est atteinte ou si la partie est terminée
-    }
-
-    List<Plateau> successeurs = plateau.genererSuccesseurs(couleur);
-    Plateau meilleurEtat = null;
-
-    if (couleur == 1) {  // C'est au tour de l'IA (maximisateur)
-        int meilleurScore = Integer.MIN_VALUE;
-        for (Plateau successeur : successeurs) {
-            // Appel récursif de minimax pour l'adversaire (minimisateur)
-            Plateau successeurEval = minimaxAlphaBeta(successeur, profondeur - 1, 0, alpha, beta);
-            int score = eval0(successeurEval, couleur);  // Évaluation du successeur
-            if (score > meilleurScore) {
-                meilleurScore = score;
-                meilleurEtat = successeur;  // Choisir le successeur avec le meilleur score
-            }
-            alpha = Math.max(alpha, meilleurScore);  // Mettre à jour alpha
-            if (beta <= alpha) {
-                break;  // Élagage (si beta <= alpha, on arrête l'exploration)
-            }
-        }
-    } else {  // C'est au tour de l'adversaire (minimisateur)
-        int meilleurScore = Integer.MAX_VALUE;
-        for (Plateau successeur : successeurs) {
-            // Appel récursif de minimax pour l'IA (maximisateur)
-            Plateau successeurEval = minimaxAlphaBeta(successeur, profondeur - 1, 1, alpha, beta);
-            int score = eval0(successeurEval, couleur);  // Évaluation du successeur
-            if (score < meilleurScore) {
-                meilleurScore = score;
-                meilleurEtat = successeur;  // Choisir le successeur avec le meilleur score
-            }
-            beta = Math.min(beta, meilleurScore);  // Mettre à jour beta
-            if (beta <= alpha) {
-                break;  // Élagage (si beta <= alpha, on arrête l'exploration)
-            }
-        }
-    }
-
-    return meilleurEtat;  // Retourner l'état avec le meilleur score choisi
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-public static void main(String[] args) {
-    // Test du temps de calcul avec élagage alpha-bêta pour différentes profondeurs
-    Jeu jeu = new Jeu(1, 0);  // IA joue les noirs
-    for (int profondeur = 1; profondeur <= 4; profondeur++) {
-        System.out.println("Mesure du temps pour profondeur " + profondeur + " :");
-        jeu.mesurerTempsCalculAlphaBeta(profondeur);
-    }
-}
-
-
- */
 
 
 

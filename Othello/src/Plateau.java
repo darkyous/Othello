@@ -11,7 +11,7 @@ public class Plateau {
     private Joueurs joueurcourant;
 
 
-    public Plateau() {
+    public Plateau() { //initialise le plateau avec 4 pions au milieu
         this.plateau = new int[taille][taille];
         // -1 vide 0 blanc 1 noir
         for (int i = 0; i < this.taille; i++) {
@@ -19,8 +19,8 @@ public class Plateau {
                 this.modifcase(i, j, -1);
             }
         }
-        //Initialisation pieces de depart (etat initial)
-        this.plateau[3][3] = 0;
+
+        this.plateau[3][3] = 0; //Initialisation pieces de depart (etat initial)
         this.plateau[4][4] = 0;
         this.plateau[4][3] = 1;
         this.plateau[3][4] = 1;
@@ -40,7 +40,7 @@ public class Plateau {
         return this.echec;
     }
 
-    public void modifcase(int longueur, int largeur, int v) {
+    public void modifcase(int longueur, int largeur, int v) { //modifie la case ligne i colonne j
         this.plateau[longueur][largeur] = v;
     }
 
@@ -48,7 +48,7 @@ public class Plateau {
         return this.plateau[longueur][largeur];
     }
 
-    public void afficherPlateau() {
+    public void afficherPlateau() { //affiche le plateau en remplaçant les -1 par des . 0 par B et 1 par N
         System.out.print("   ");
         for (int k = 0; k < this.taille; k++) {
             System.out.print(k + "  ");
@@ -72,7 +72,7 @@ public class Plateau {
     }
 
 
-    public int autreCouleur(int couleur) {
+    public int autreCouleur(int couleur) { //renvoie l'autre couleur de celle en param
         if (couleur == 0) {
             return 1;
         } else if (couleur == 1) {
@@ -82,7 +82,7 @@ public class Plateau {
         }
     }
 
-    public boolean sauterhaut(int longueur, int largeur, int couleur) {
+    public boolean sauterhaut(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers le haut depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -98,7 +98,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sauterhautdroite(int longueur, int largeur, int couleur) {
+    public boolean sauterhautdroite(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers le haut droite depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -114,7 +114,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sauterdroite(int longueur, int largeur, int couleur) {
+    public boolean sauterdroite(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers la droite depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -130,7 +130,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sauterbasdroite(int longueur, int largeur, int couleur) {
+    public boolean sauterbasdroite(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers le bas droite depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -146,7 +146,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sauterbas(int longueur, int largeur, int couleur) {
+    public boolean sauterbas(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers bas depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -162,7 +162,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sauterbasgauche(int longueur, int largeur, int couleur) {
+    public boolean sauterbasgauche(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers bas gauche depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -178,7 +178,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sautergauche(int longueur, int largeur, int couleur) {
+    public boolean sautergauche(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers gauche depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -194,7 +194,7 @@ public class Plateau {
         return false;
     }
 
-    public boolean sauterhautgauche(int longueur, int largeur, int couleur) {
+    public boolean sauterhautgauche(int longueur, int largeur, int couleur) { //renvoie true si peut sauter vers haut gauche depuis pos donnee
         int cases;
         if (largeur <= 7 && largeur >= 0 && longueur >= 0 && longueur <= 7) {
             cases = this.getCase(longueur, largeur);
@@ -213,7 +213,7 @@ public class Plateau {
 
 
 
-    public Plateau(Plateau autre) {
+    public Plateau(Plateau autre) { //copie le plateau en param
         this.plateau = new int[this.taille][this.taille];
         for (int i = 0; i < this.taille; i++) {
             for (int j = 0; j < this.taille; j++) {
@@ -226,11 +226,11 @@ public class Plateau {
         this.echec = autre.echec;
     }
 
-    public void setnbblanc(int i){
+    public void setnbblanc(int i){ //set le nb de pions blancs
         this.nbpblancs = i;
     }
 
-    public void setnbboirs(int i){
+    public void setnbboirs(int i){//set le nb de pions noirs
         this.nbpnoirs = i;
     }
 

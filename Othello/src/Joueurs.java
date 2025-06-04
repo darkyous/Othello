@@ -22,7 +22,7 @@ public class Joueurs {
         return this.nom;
     }
 
-    public int evaluation(int profondeur, Plateau plateau){
+    public int evaluation(int profondeur, Plateau plateau){ //evaluation qui renvoie le score max de tous les succs de l etat en param
         int max; int min;
         if(plateau.getEchec()){
             if(plateau.getGagnant()==this.getCouleur()){
@@ -53,7 +53,7 @@ public class Joueurs {
         }
     }
 
-    public int evaluation(int profondeur, Plateau plateau, MethodeEvaluations eval0){
+    public int evaluation(int profondeur, Plateau plateau, MethodeEvaluations eval0){  //evaluation qui renvoie le score max de tous les succs de l etat en param avec eval0 personnalisee
         int max; int min;
         if(plateau.getEchec()){
             if(plateau.getGagnant()==this.getCouleur()){
@@ -84,7 +84,7 @@ public class Joueurs {
         }
     }
 
-    public int evaluation_alpha_beta(int p, Plateau plateau, int alpha, int beta){
+    public int evaluation_alpha_beta(int p, Plateau plateau, int alpha, int beta){ //evaluation qui renvoie le score max de tous les succs de l etat en param avec elagage alpha beta
         ArrayList<Plateau> succ = plateau.genererSuccesseurs(this);
         int score; int min; int max;
         if(plateau.getEchec()){
@@ -120,19 +120,19 @@ public class Joueurs {
         }
     }
 
-    public int evaluation_monte_carlo(Plateau plateau, int nbsim){
-        int proba = -65;
-        int min; int max=-65;
+    public int evaluation_monte_carlo(Plateau plateau, int nbsim){ //evaluation qui utilise eval0 de monte carlo
+       /*  int proba = -65;
+        int max=-65;
             proba = Evaluations.eval0_monte_carlo(plateau,this.getCouleur(),nbsim);
             if(proba > max){
                 max = proba;
-            }
-        return max;
+            } */
+        return Evaluations.eval0_monte_carlo(plateau,this.getCouleur(),nbsim);
     }
 
 
 
-    public Plateau minimax(Plateau plateau, int profondeur) {
+    public Plateau minimax(Plateau plateau, int profondeur) { // algorithme minimax (du cours)
         Plateau meilleurEtat = plateau; int max = -65; int min = 65;
         int score;
         ArrayList<Plateau> succ= plateau.genererSuccesseurs(this);
@@ -150,7 +150,7 @@ public class Joueurs {
 
     }
 
-    public Plateau minimax(Plateau plateau, int profondeur, MethodeEvaluations eval) {
+    public Plateau minimax(Plateau plateau, int profondeur, MethodeEvaluations eval) { // algorithme minimax (du cours) avec eval0 personnalise
         Plateau meilleurEtat = plateau; int max = -65; int min = 65;
         int score;
         ArrayList<Plateau> succ= plateau.genererSuccesseurs(this);
@@ -168,7 +168,7 @@ public class Joueurs {
 
     }
 
-    public Plateau minimax_monte_carlo(Plateau plateau, int nb_sim) {
+    public Plateau minimax_monte_carlo(Plateau plateau, int nb_sim) { //minimax qui utilise la methode de monte carlo, renvoie le meilleur successeur de l'etat e en param
         Plateau meilleurEtat = plateau; int max = -65; int min = 65;
         int score;
         ArrayList<Plateau> succ= plateau.genererSuccesseurs(this);
@@ -186,7 +186,7 @@ public class Joueurs {
 
     }
 
-    public Plateau minimax_alpha_beta(Plateau plateau, int profondeur) {
+    public Plateau minimax_alpha_beta(Plateau plateau, int profondeur) { //minimax avec elagage apha beta, renvoie le meilleur successeur de l'etat e en param
         Plateau meilleurEtat = plateau; int max = -65; int min = 65;
         int score;
         ArrayList<Plateau> succ= plateau.genererSuccesseurs(this);
@@ -203,12 +203,9 @@ public class Joueurs {
 
     }
 
-    public void mesurerTempsCalculAlphaBeta(int profondeur, Plateau plateau) { //fait par youssef
+    public void mesurerTempsCalculAlphaBeta(int profondeur, Plateau plateau) { //fait par youssef, renvoie le temps pris par la fonction minimax_alpha_beta
         long debut = System.nanoTime();
-
-        // Appel de la fonction minimax avec élagage alpha-bêta pour calculer le meilleur coup
         Plateau meilleurCoup = this.minimax_alpha_beta(plateau, profondeur);
-
         long fin = System.nanoTime();
         long tempsExecution = fin - debut;
 
